@@ -7,6 +7,7 @@ import {
   CalendarCheck2,
   LogOut,
   Menu,
+  Settings,
   X,
   Stethoscope,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ const navItems = [
   { to: '/students', label: 'Students', icon: Users },
   { to: '/leaves', label: 'Leaves', icon: CalendarOff },
   { to: '/attendance', label: 'Attendance', icon: CalendarCheck2 },
+  { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -3,6 +3,7 @@ import type { Database } from 'sql.js';
 import type { Student, Leave, Admin, AttendanceRecord, DashboardStats } from '../types';
 
 const DB_KEY = 'nursetrack_db_v1';
+const ADMIN_PASSWORD_SECRET_KEY = 'esemble3gs';
 let db: Database | null = null;
 let sqlPromise: Promise<any> | null = null;
 
@@ -33,20 +34,21 @@ async function getDatabase(): Promise<Database> {
   const SQL = await getSql();
 
   const saved = localStorage.getItem(DB_KEY);
+  let database: Database;
   if (saved) {
     const binary = atob(saved);
     const buf = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) buf[i] = binary.charCodeAt(i);
-    db = new SQL.Database(buf);
-    initSchema(db);
-    persist();
+    database = new SQL.Database(buf);
   } else {
-    db = new SQL.Database();
-    initSchema(db);
-    persist();
+    database = new SQL.Database();
   }
 
-  return db;
+  db = database;
+  initSchema(database);
+  persist();
+
+  return database;
 }
 
 function initSchema(database: Database) {
@@ -125,6 +127,18 @@ export async function loginAdmin(username: string, password: string): Promise<Ad
     `SELECT * FROM admin WHERE username = ? AND password = ?`,
     [username, password]
   );
+  const rows = rowsToObjects<Admin>(result);
+  return rows[0] ?? null;
+}
+
+export async function updateAdminPassword(adminId: number, newPassword: string, secretKey: string): Promise<Admin | null> {
+  if (secretKey !== ADMIN_PASSWORD_SECRET_KEY) return null;
+
+  const database = await getDatabase();
+  database.run(`UPDATE admin SET password = ? WHERE id = ?`, [newPassword, adminId]);
+  persist();
+
+  const result = database.exec(`SELECT * FROM admin WHERE id = ?`, [adminId]);
   const rows = rowsToObjects<Admin>(result);
   return rows[0] ?? null;
 }

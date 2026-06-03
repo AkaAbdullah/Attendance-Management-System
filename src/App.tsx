@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import Leaves from './pages/Leaves';
 import Attendance from './pages/Attendance';
+import Settings from './pages/Settings';
 
 function ProtectedRoutes() {
   const { admin, isLoading } = useAuth();
@@ -31,6 +32,7 @@ function ProtectedRoutes() {
         <Route path="/students" element={<Students />} />
         <Route path="/leaves" element={<Leaves />} />
         <Route path="/attendance" element={<Attendance />} />
+        <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
