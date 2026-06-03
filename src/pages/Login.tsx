@@ -47,8 +47,8 @@ export default function Login() {
             <div className="inline-flex items-center justify-center w-14 h-14 bg-white/20 rounded-2xl mb-3">
               <Stethoscope className="w-7 h-7 text-white" />
             </div>
-            <h1 className="text-xl font-bold text-white">NurseTrack</h1>
-            <p className="text-sky-200 text-sm mt-0.5">Nursing College Attendance System</p>
+            <h1 className="text-xl font-bold text-white">Nursing College</h1>
+            <p className="text-sky-200 text-sm mt-0.5">Attendance & Leaves Management System</p>
           </div>
 
           {/* Form */}

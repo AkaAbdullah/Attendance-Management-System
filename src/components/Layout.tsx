@@ -51,8 +51,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Stethoscope className="w-5 h-5 text-white" />
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-800 leading-tight">NurseTrack</p>
-            <p className="text-xs text-slate-400">Attendance System</p>
+            <p className="text-sm font-bold text-slate-800 leading-tight">Nursing College</p>
+            <p className="text-xs text-slate-400">Attendance & Leaves</p>
           </div>
         </div>
 
@@ -98,7 +98,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex items-center justify-center w-7 h-7 rounded-md bg-sky-600">
               <Stethoscope className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-slate-800 text-sm">NurseTrack</span>
+            <span className="font-bold text-slate-800 text-sm">Nursing College</span>
           </div>
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
